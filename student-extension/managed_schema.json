@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "blocklistUrl": {
+      "title": "Blocklist URL",
+      "description": "HTTPS address of the blocklist.json file published from the staff tool. When set by policy, students and the settings page cannot change it.",
+      "type": "string"
+    },
+    "refreshMinutes": {
+      "title": "Refresh interval (minutes)",
+      "description": "How often to re-download the blocklist. Default 15.",
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}
