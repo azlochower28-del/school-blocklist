@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Education Blocker - Student</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; color: #222; }
+    h1 { font-size: 22px; }
+    h2 { font-size: 16px; margin-top: 26px; }
+    .row { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; align-items: center; }
+    input[type=text], input[type=password], input[type=number] { flex: 1; padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; }
+    input[type=number] { flex: 0 0 90px; }
+    button { padding: 8px 14px; border: 0; border-radius: 6px; background: #2d6cdf; color: #fff; cursor: pointer; }
+    button.secondary { background: #666; }
+    ul { list-style: none; padding: 0; max-height: 260px; overflow-y: auto; border: 1px solid #eee; border-radius: 6px; margin: 8px 0; }
+    li { padding: 5px 10px; border-bottom: 1px solid #eee; font-size: 14px; }
+    label { display: flex; align-items: center; gap: 8px; }
+    .msg { color: #c0392b; font-size: 13px; min-height: 18px; }
+    .note { font-size: 13px; color: #555; margin: 4px 0; }
+    .hidden { display: none; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+  <h1>Education Blocker - Student</h1>
+
+  <!-- Shown when the school manages this extension by policy: read-only -->
+  <section id="managed" class="hidden">
+    <p>This extension is managed by your school. Settings can't be changed here.</p>
+  </section>
+
+  <section id="setup" class="hidden">
+    <p>Staff: create the settings password now. Anyone who opens this page before a password exists could set it.</p>
+    <div class="row"><input type="password" id="setupPw" placeholder="New staff password (min 6 characters)"></div>
+    <div class="row"><input type="password" id="setupPw2" placeholder="Confirm password"></div>
+    <button id="setupBtn">Set password</button>
+    <div class="msg" id="setupMsg"></div>
+  </section>
+
+  <section id="login" class="hidden">
+    <p>Staff password required to view or change settings.</p>
+    <div class="row">
+      <input type="password" id="loginPw" placeholder="Staff password">
+      <button id="loginBtn">Unlock</button>
+    </div>
+    <div class="msg" id="loginMsg"></div>
+  </section>
+
+  <!-- Status (visible in managed mode and when unlocked) -->
+  <section id="status" class="hidden">
+    <h2>Status</h2>
+    <p class="note" id="syncInfo"></p>
+    <details>
+      <summary id="listSummary">Blocked sites</summary>
+      <ul id="list"></ul>
+    </details>
+  </section>
+
+  <section id="panel" class="hidden">
+    <div class="topbar">
+      <label><input type="checkbox" id="enabled"> Blocking enabled</label>
+      <button class="secondary" id="lock">Lock</button>
+    </div>
+
+    <h2>Blocklist source</h2>
+    <div class="row"><input type="text" id="url" placeholder="https://example.edu/blocklist.json"></div>
+    <div class="row">
+      <label class="note">Refresh every <input type="number" id="mins" min="1" value="15"> minutes</label>
+    </div>
+    <div class="row">
+      <button id="saveSource">Save</button>
+      <button class="secondary" id="syncNow">Sync now</button>
+    </div>
+    <div class="msg" id="sourceMsg"></div>
+    <p class="note">Leave the address empty to use the list bundled with the extension (or one imported below).</p>
+
+    <h2>Import from file</h2>
+    <p class="note">A blocklist.json exported from the staff tool. Replaces the current list. If a blocklist address is set, the next sync will overwrite it.</p>
+    <div class="row">
+      <input type="file" id="importFile" accept=".txt,.csv,.json,text/plain,text/csv,application/json">
+      <button id="importBtn">Import</button>
+    </div>
+    <div class="msg" id="importMsg"></div>
+
+    <h2>Change settings password</h2>
+    <div class="row"><input type="password" id="curPw" placeholder="Current password"></div>
+    <div class="row"><input type="password" id="newPw" placeholder="New password (min 6 characters)"></div>
+    <button id="changePw">Change password</button>
+    <div class="msg" id="pwMsg"></div>
+  </section>
+
+  <script src="options.js"></script>
+</body>
+</html>
