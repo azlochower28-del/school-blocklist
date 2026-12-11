@@ -4,6 +4,10 @@ let ws=null,pc=null,stream=null,teacherId=null,pendingCandidates=[];
 function status(t){$("status").textContent=t}
 function send(o){if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify(o))}
 function signal(payload){if(teacherId)send({type:"signal",to:teacherId,payload})}
+function setClassLock(locked,message=""){
+ $("classLock").style.display=locked?"flex":"none";
+ $("lockMessage").textContent=message||"Your teacher has temporarily paused this classroom page.";
+}
 function stop(notify=true){
  if(stream)stream.getTracks().forEach(t=>t.stop());
  if(pc){pc.onicecandidate=null;pc.close()}
@@ -23,6 +27,7 @@ $("connect").onclick=()=>{
   let m;try{m=JSON.parse(ev.data)}catch{return}
   if(m.type==="joined"){status("Connected to class. Your screen is not being shared.");$("disconnect").disabled=false;$("connect").disabled=true}
   else if(m.type==="error")status(m.message);
+  else if(m.type==="classroom-lock"){setClassLock(!!m.locked,m.message);status(m.locked?"Your teacher has paused this classroom page.":"Your teacher has removed the classroom pause.");}
   else if(m.type==="signal"){
    teacherId=m.from;const p=m.payload||{};
    if(p.type==="request"){$("accept").disabled=false;status("Your teacher requested screen sharing. Review the request, then choose whether to accept.");}
@@ -33,7 +38,7 @@ $("connect").onclick=()=>{
    else if(p.type==="end")stop(false);
   }
  };
- ws.onclose=()=>{if(stream)stop(false);status("Disconnected from classroom server.");$("disconnect").disabled=true;$("connect").disabled=false};
+ ws.onclose=()=>{if(stream)stop(false);setClassLock(false);status("Disconnected from classroom server.");$("disconnect").disabled=true;$("connect").disabled=false};
  ws.onerror=()=>status("Could not connect. Check the class code and server availability.");
 };
 $("accept").onclick=async()=>{
@@ -51,4 +56,4 @@ $("accept").onclick=async()=>{
  }catch(e){status("Screen sharing was not started: "+e.message);if(stream)stop(false)}
 };
 $("stop").onclick=()=>stop();
-$("disconnect").onclick=()=>{stop();if(ws)ws.close();ws=null;$("connect").disabled=false;$("disconnect").disabled=true;status("Disconnected.")};
+$("disconnect").onclick=()=>{stop();if(ws)ws.close();ws=null;setClassLock(false);$("connect").disabled=false;$("disconnect").disabled=true;status("Disconnected.")};
