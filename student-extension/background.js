@@ -134,4 +134,4 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
 });
 
-chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
+chrome.action.onClicked.addListener(() => chrome.tabs.create({ url: chrome.runtime.getURL("classroom.html") }));
