@@ -7,3 +7,8 @@ document.getElementById("export").addEventListener("click", async () => {
   a.href = url; a.download = "blocklist.json"; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
+
+document.getElementById("monitor").addEventListener("click", () => {
+  chrome.tabs.create({ url: "https://school-blocklist.onrender.com/" });
+  window.close();
+});
