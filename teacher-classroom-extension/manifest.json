@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Education Classroom - Staff",
+  "version": "1.0.0",
+  "description": "Teacher dashboard for classroom screen-viewing requests and visible browser-page locking.",
+  "action": {
+    "default_title": "Open classroom dashboard",
+    "default_popup": "popup.html"
+  }
+}
