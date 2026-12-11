@@ -15,14 +15,14 @@ if (!ROOM_CODE || !TEACHER_PASSWORD) {
 }
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/health', (_req, res) => res.json({ ok: true }));
-const clients = new Map(); // ws -> {id, role, name, room}
-const rooms = new Map(); // room -> Map(id, ws)
+const clients = new Map();
+const rooms = new Map();
 function send(ws, data) { if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(data)); }
 function roomMap(room) { if (!rooms.has(room)) rooms.set(room, new Map()); return rooms.get(room); }
 function sendRoster(room) {
   const roster = [...(rooms.get(room)?.values() || [])]
     .map(ws => clients.get(ws)).filter(x => x && x.role === 'student')
-    .map(x => ({ id: x.id, name: x.name, sharing: x.sharing === true }));
+    .map(x => ({ id: x.id, name: x.name, sharing: x.sharing === true, locked: x.locked === true }));
   for (const ws of rooms.get(room)?.values() || []) if (clients.get(ws)?.role === 'teacher') send(ws, { type: 'roster', students: roster });
 }
 wss.on('connection', ws => {
@@ -33,18 +33,26 @@ wss.on('connection', ws => {
       if (m.room !== ROOM_CODE || !['teacher','student'].includes(m.role)) return send(ws, {type:'error', message:'Invalid classroom code or role.'});
       if (m.role === 'teacher' && m.password !== TEACHER_PASSWORD) return send(ws, {type:'error', message:'Teacher password is incorrect.'});
       const id = crypto.randomUUID();
-      const info = { id, role:m.role, name: m.role === 'teacher' ? 'Teacher' : String(m.name || 'Student').slice(0,40), room:m.room, sharing:false };
+      const info = { id, role:m.role, name: m.role === 'teacher' ? 'Teacher' : String(m.name || 'Student').slice(0,40), room:m.room, sharing:false, locked:false };
       clients.set(ws, info); roomMap(m.room).set(id, ws);
       send(ws, {type:'joined', id, role:info.role}); sendRoster(m.room);
       return;
     }
     if (!c) return;
     if (m.type === 'share-state' && c.role === 'student') { c.sharing = !!m.sharing; sendRoster(c.room); return; }
+    if (m.type === 'classroom-lock' && c.role === 'teacher' && typeof m.to === 'string') {
+      const target = rooms.get(c.room)?.get(m.to);
+      if (!target || clients.get(target)?.role !== 'student') return;
+      const locked = !!m.locked;
+      clients.get(target).locked = locked;
+      send(target, { type: 'classroom-lock', locked, message: String(m.message || '').slice(0,160) });
+      sendRoster(c.room);
+      return;
+    }
     if (m.type === 'signal' && typeof m.to === 'string') {
       const target = rooms.get(c.room)?.get(m.to);
       if (!target) return send(ws, {type:'error', message:'That participant is no longer connected.'});
       const targetInfo = clients.get(target);
-      // Only teacher-to-student requests/signals or student-to-teacher WebRTC replies are allowed.
       if (c.role === 'teacher' && targetInfo?.role !== 'student') return;
       if (c.role === 'student' && targetInfo?.role !== 'teacher') return;
       send(target, {type:'signal', from:c.id, fromName:c.name, payload:m.payload});
