@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Education Classroom</title>
+<style>
+body{font:16px system-ui,sans-serif;width:340px;margin:0;padding:18px;box-sizing:border-box;color:#222}.card{border:1px solid #ddd;border-radius:12px;padding:18px}h1{font-size:20px;margin-top:0}label{display:block;margin:12px 0 5px}input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #bbb;border-radius:6px}button{padding:10px 14px;border:0;border-radius:6px;background:#2468ce;color:white;cursor:pointer;margin:8px 6px 8px 0}button:disabled{opacity:.5}.danger{background:#a33}.note{background:#f2f6ff;padding:12px;border-radius:7px}.status{min-height:28px;color:#245}video{width:100%;max-height:180px;background:#111;margin-top:12px}#classLock{display:none;position:fixed;inset:0;z-index:99999;background:#14213d;color:white;padding:24px;box-sizing:border-box;text-align:center;align-items:center;justify-content:center;flex-direction:column}#classLock h1{font-size:28px}#classLock p{line-height:1.5}#classLock .small{font-size:12px;opacity:.8}
+</style></head><body><main class="card"><h1>Education Classroom</h1>
+<p class="note">Your screen is never shared automatically. A teacher can request a share, but you must accept and choose a screen or window in Chrome. You can stop sharing at any time.</p>
+<label for="room">Class code</label><input id="room" autocomplete="off">
+<label for="name">Your name</label><input id="name" maxlength="40" autocomplete="name">
+<div><button id="connect">Connect</button><button id="disconnect" class="danger" disabled>Disconnect</button></div>
+<p id="status" class="status" aria-live="polite">Not connected.</p>
+<div><button id="accept" disabled>Accept &amp; choose screen</button><button id="stop" class="danger" disabled>Stop sharing</button></div>
+<video id="preview" autoplay muted playsinline></video>
+<section id="classLock" role="status" aria-live="assertive"><h1>Classroom pause</h1><p id="lockMessage">Your teacher has temporarily paused this classroom page.</p><p class="small">This notice applies to this classroom window only. You can still use other tabs and computer applications.</p></section>
+</main><script src="classroom.js"></script></body></html>
