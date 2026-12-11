@@ -1,0 +1,1 @@
+document.getElementById("open").addEventListener("click",()=>{chrome.tabs.create({url:"https://school-blocklist.onrender.com/"});window.close();});
