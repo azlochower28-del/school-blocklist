@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Education Classroom - Screen Viewer & Locker",
+  "version": "1.0.0",
+  "description": "Connect to your classroom, respond to teacher screen-share requests, and receive visible classroom pause notices.",
+  "permissions": [],
+  "host_permissions": [
+    "https://school-blocklist.onrender.com/*",
+    "wss://school-blocklist.onrender.com/*"
+  ],
+  "action": {
+    "default_title": "Open Education Classroom",
+    "default_popup": "classroom.html"
+  }
+}
