@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School Portal</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="loginView" class="login-shell">
+ <section class="login-card">
+  <div class="brand-mark">S</div><p class="eyebrow">YOUR SCHOOL • CONNECTED</p>
+  <h1>Welcome back</h1><p class="muted">Sign in to your school portal.</p>
+  <form id="loginForm">
+   <label>Username or email<input name="login" autocomplete="username" required placeholder="Enter your username or email"></label>
+   <label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Enter your password"></label>
+   <label id="codeWrap" class="hidden">Authenticator code<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code"></label>
+   <button class="primary full" type="submit">Sign in <span>→</span></button>
+   <p id="loginError" class="error" role="alert"></p>
+  </form>
+  <p class="fine">Accounts are created by your school administrator.</p>
+ </section>
+ <aside class="login-aside"><div class="aside-content"><span class="pill">SCHOOL COMMUNITY</span><h2>One place for<br>everything school.</h2><p>Stay connected with learning, classroom updates, and the people who make school happen.</p><div class="aside-lines"><i></i><i></i><i></i></div></div></aside>
+</div>
+<div id="appView" class="app hidden">
+ <aside class="sidebar">
+  <div class="side-brand"><div class="brand-mark small">S</div><div><strong>School Portal</strong><small>Learning together</small></div></div>
+  <div class="side-label">WORKSPACE</div><nav id="nav"></nav>
+  <div class="side-bottom"><div class="avatar" id="avatar">U</div><div class="profile"><strong id="sideName">User</strong><small id="sideRole">Role</small></div><button id="logout" class="logout" title="Sign out">↗</button></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div><p class="eyebrow" id="dateLabel">SCHOOL PORTAL</p><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><span class="status-dot"></span><span id="welcomeName">Welcome</span></div></header>
+  <section id="pageContent"></section>
+ </main>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+<script src="/app.js"></script>
+</body></html>
