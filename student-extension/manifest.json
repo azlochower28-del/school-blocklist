@@ -1,38 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Education Blocker - Student",
-  "version": "1.2.0",
-  "description": "Blocks school-restricted websites using your school's blocklist.",
-  "permissions": [
-    "declarativeNetRequest",
-    "storage",
-    "alarms"
-  ],
-  "host_permissions": [
-    "<all_urls>"
-  ],
-  "background": {
-    "service_worker": "background.js"
-  },
-  "action": {
-    "default_title": "Education Blocker"
-  },
-  "options_ui": {
-    "page": "options.html",
-    "open_in_tab": true
-  },
-  "storage": {
-    "managed_schema": "managed_schema.json"
-  },
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "blocked.html",
-        "blocked.js"
-      ],
-      "matches": [
-        "<all_urls>"
-      ]
-    }
-  ]
+  "version": "1.3.0",
+  "description": "Blocks school-restricted websites using the student's assigned class blocklist.",
+  "permissions": ["declarativeNetRequest", "storage", "alarms"],
+  "host_permissions": ["<all_urls>", "https://school-blocklist.onrender.com/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "Education Blocker"},
+  "options_ui": {"page": "options.html", "open_in_tab": true},
+  "storage": {"managed_schema": "managed_schema.json"},
+  "web_accessible_resources": [{"resources": ["blocked.html", "blocked.js"], "matches": ["<all_urls>"]}]
 }
