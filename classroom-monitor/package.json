@@ -2,7 +2,15 @@
   "name": "education-blocker-classroom-monitor",
   "version": "1.0.0",
   "private": true,
-  "scripts": {"start": "node server.js"},
-  "dependencies": {"express": "^4.21.2", "ws": "^8.18.0"},
-  "engines": {"node": ">=20"}
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0",
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }
