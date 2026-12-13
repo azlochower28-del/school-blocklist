@@ -1,0 +1,42 @@
+name: Package browser extensions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "student-extension/**"
+      - "classroom-extension/**"
+      - "teacher-extension/**"
+      - "teacher-classroom-extension/**"
+      - ".github/workflows/package-extensions.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Create extension ZIP files
+        run: |
+          mkdir -p dist
+          for extension in student-extension classroom-extension teacher-extension teacher-classroom-extension; do
+            if [ -f "$extension/manifest.json" ]; then
+              cd "$extension"
+              zip -r "../dist/$extension.zip" . -x "*.DS_Store"
+              cd ..
+            fi
+          done
+          ls -lh dist
+
+      - name: Upload install packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-extension-packages
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 30
